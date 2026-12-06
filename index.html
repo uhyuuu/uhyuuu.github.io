@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mio·个人网站</title>
-<meta name="description" content="Mio 的个人作品集：华中师范大学信息管理专业，AI 产品经理方向，独立完成《好食光》AI 健康饮食 App 与智能简历匹配 Agent。">
+<meta name="description" content="Mio 的个人作品集：好食光 AI 健康饮食 App、智能简历匹配 Agent、鼠钱 UI 设计，以及 prototype-kit 高保真原型与代码交付工具。">
 <style>
 :root{
   --bg:#FAF1E7;
@@ -74,6 +74,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
   font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(201,123,74,.28);transition:.2s;
 }
 .recent-btn:hover{background:#B96E3E;transform:translateY(-2px)}
+.btn-row .recent-btn{margin-top:0}
+.recent-btn.ghost{background:var(--surface);color:var(--primary-deep);border:1px solid #EFD3BA;box-shadow:none}
+.recent-btn.ghost:hover{background:var(--primary-bg)}
 
 /* 通用 section */
 section{padding:56px 0 72px}
@@ -132,6 +135,10 @@ section{padding:56px 0 72px}
 .metric b{font-size:22px;color:var(--primary-deep);font-weight:800}
 .metric p{font-size:12px;color:var(--text2);margin-top:2px}
 .subtitle{font-size:15px;font-weight:800;margin-top:28px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.prototype-project{scroll-margin-top:84px}
+.project-note{font-size:13px;color:var(--text2);margin-top:14px;line-height:1.8}
+.delivery-list{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--text2)}
+.delivery-list li + li{margin-top:6px}
 .empty{
   margin-top:26px;border:2px dashed #EACCB0;border-radius:var(--radius);padding:36px 20px;
   text-align:center;color:var(--text3);background:rgba(255,255,255,.5);font-size:14px;
@@ -189,6 +196,15 @@ section{padding:56px 0 72px}
       <h2 class="sec-title">最近项目</h2>
       <div class="recent-cards">
         <div class="recent-card">
+          <div class="ic">🧩</div>
+          <h3>prototype-kit · AI 原型与代码交付</h3>
+          <p>基于现有前端代码制作高保真原型，沿用项目组件和页面风格；通过本地预览确认交互，再将代码补丁与需求材料一并交给研发。</p>
+          <div class="btn-row">
+            <a class="recent-btn" href="prototype-kit-guide.html" target="_blank" rel="noopener">使用指南 →</a>
+            <a class="recent-btn ghost" href="https://github.com/uhyuuu/prototype-kit" target="_blank" rel="noopener">查看源码 →</a>
+          </div>
+        </div>
+        <div class="recent-card">
           <div class="ic">🍽️</div>
           <h3>《好食光》AI健康饮食应用</h3>
           <p>以「精细记录 → 精准估算 + 体型诊断」为核心的 AI 健康饮食产品：反「体重焦虑」，不做大而全的卡路里工具，而是把「记录工具」升级成「诊断工具」。</p>
@@ -217,7 +233,69 @@ section{padding:56px 0 72px}
     <div class="wrap">
       <div class="sec-tag">PROJECT</div>
       <h2 class="sec-title">项目介绍</h2>
-      <p class="sec-desc">独立完成的 AI 产品，从需求定义、方案设计到开发上线、数据迭代，全流程一手负责。</p>
+      <p class="sec-desc">围绕真实问题展开的 AI 产品、工具与设计实践，记录需求分析、方案选择与实现过程。</p>
+
+      <article class="card prototype-project" id="project-prototype-kit" aria-labelledby="prototype-title" style="margin-top:26px">
+        <span class="role-tag">产研协作工具 · AI 辅助原型与代码交付</span>
+        <h3 class="project-title" id="prototype-title">prototype-kit</h3>
+        <p class="project-one">让原型沿用现有产品的组件与风格，让研发从产品确认的页面代码继续开发。连接「自然语言需求 → 高保真预览 → 前端代码交付」，减少页面被反复还原的成本。</p>
+        <div class="btn-row">
+          <a class="link-btn" href="prototype-kit-guide.html" target="_blank" rel="noopener">📖 使用指南</a>
+          <a class="link-btn ghost" href="https://github.com/uhyuuu/prototype-kit" target="_blank" rel="noopener">🐙 查看源码</a>
+        </div>
+        <p class="project-note">面向产品经理的本地开发工具包，使用方式是在 Codex 中提出需求并预览页面；这里提供项目介绍和源码展示。</p>
+
+        <details class="detail">
+          <summary>查看项目详情<span class="caret">▾</span></summary>
+          <div class="detail-body">
+            <div class="pain">
+              <div class="pain-item"><div class="n">痛点 ① · 原型还原</div><p>仅凭截图生成页面，容易在布局、组件和样式上产生偏差，需要反复调整。</p></div>
+              <div class="pain-item"><div class="n">痛点 ② · 研发接手</div><p>研发根据独立 HTML 再次实现页面，容易出现原型与最终界面不一致的问题。</p></div>
+              <div class="pain-item"><div class="n">痛点 ③ · 状态覆盖</div><p>只展示正常数据难以表达完整需求，空数据、加载中和报错等状态容易遗漏。</p></div>
+            </div>
+
+            <div class="subtitle">从需求到交付</div>
+            <div class="flow" aria-label="原型制作与交付流程">
+              <span><b>① 描述需求</b> → 定位已有页面</span>
+              <span><b>② 创建工作区</b> → 记录代码基线</span>
+              <span><b>③ 修改与预览</b> → 复用组件与样式</span>
+              <span><b>④ 确认效果</b> → 检查数据状态</span>
+              <span><b>⑤ 交付研发</b> → 代码补丁与需求材料</span>
+            </div>
+
+            <div class="subtitle">关键设计</div>
+            <div class="decision"><b>① 基于业务代码，保持风格与工程结构</b><p>读取项目规范，复用已有页面、组件和 API 调用方式。每个需求通过 Git worktree 创建独立工作区，记录基线提交，便于提取本次需求的代码差异。</p></div>
+            <div class="decision"><b>② 在接口层模拟数据，支持完整场景预览</b><p>使用 Vite 插件拦截本地 API 请求，并按场景返回演示数据。假数据与业务代码分开管理，页面继续保留正常的接口调用，方便研发对接真实服务。</p></div>
+            <div class="decision"><b>③ 将确认后的页面变成可追溯的交付</b><p>通过 Playwright 截取改前、改后的页面，执行类型、代码规范和修改范围检查，生成按版本保存的交付包。检查未通过时会在交付报告中标明，供研发合入前处理。</p></div>
+
+            <div class="subtitle">可切换的数据场景</div>
+            <div class="ver">
+              <span>正常数据</span><span>空数据</span><span>超长文本</span><span>极值</span><span>加载中</span><span>接口报错</span>
+            </div>
+            <p class="project-note">场景通过对应的假数据定义驱动；业务字段与演示数据需要保持一致。</p>
+
+            <div class="subtitle">研发收到什么</div>
+            <ul class="delivery-list">
+              <li><b>代码补丁 changes.patch：</b>当前需求相对基线的代码改动，支持研发应用和评审。</li>
+              <li><b>需求与字段说明：</b>PRD、变更清单、接口字段清单，说明页面行为和后端需要补齐的内容。</li>
+              <li><b>效果与检查材料：</b>改前改后截图、检查报告、版本元数据，以及离线原型 HTML。</li>
+            </ul>
+
+            <div class="subtitle">工具如何协作</div>
+            <div class="decision"><b>Skill 组织流程，命令行程序执行操作</b><p>Skill 指导 Codex 识别需求、读取规范和调用命令；Node.js 与 Shell 脚本负责工作区、预览、截图和打包；项目适配包提供路由、接口格式和代码修改边界。Outline 连接用于读取团队规则和发布交付材料。</p></div>
+          </div>
+        </details>
+
+        <div class="subtitle">技术与工具</div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag">Codex / Skill</span>
+          <span class="tag">Node.js / Shell</span>
+          <span class="tag">Git worktree</span>
+          <span class="tag">Vite / Mock</span>
+          <span class="tag">Playwright</span>
+          <span class="tag">Outline / MCP</span>
+        </div>
+      </article>
 
       <div class="card" style="margin-top:26px">
         <span class="role-tag">个人项目 · 产品负责人 & 全栈开发</span>
@@ -396,6 +474,8 @@ section{padding:56px 0 72px}
 
 <script>
 function showPage(name){
+  var isPrototype=name==='prototype-kit';
+  if(isPrototype) name='projects';
   var pages=document.querySelectorAll('.page');
   for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active'); }
   var el=document.getElementById('page-'+name);
@@ -406,6 +486,11 @@ function showPage(name){
   var link=document.querySelector('.nav-links a[href="#'+name+'"]');
   if(link) link.classList.add('on');
   window.scrollTo(0,0);
+  if(isPrototype){
+    var project=document.getElementById('project-prototype-kit');
+    project.querySelector('details').open=true;
+    project.scrollIntoView({block:'start'});
+  }
 }
 window.addEventListener('hashchange',function(){
   showPage((location.hash||'').replace('#','')||'home');
